@@ -3,301 +3,144 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Портфолио Каукена Ганибета - разработчик, студент ПИ МИТУ Алматы">
-    <title>Каукен Ганибет | Web Developer Portfolio</title>
+    <meta name="description" content="Онлайн форум - Платформа для обсуждений и общения">
+    <title>FORUM BY GANIBET | Студенческий Онлайн Форум</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="logo">
+
+    <header class="header">
+        <div class="container header-container">
+            <div class="brand-side">
+                <div class="logo"><i class="fas fa-comments"></i> FORUM BY GANIBET</div>
+                <p class="subtitle">Главная площадка Бишкека и Оша: обсуждай, делись, регистрируйся</p>
+            </div>
             
-                <span class="logo-text"></span>Добро пожаловать на Сайт визитку</span>
-               
-            </div>
-            <ul class="nav-menu">
-                <li><a href="#about" class="nav-link">Обо мне</a></li>
-                <li><a href="#skills" class="nav-link">Навыки</a></li>
-                <li><a href="#contact" class="nav-link">Контакты</a></li>
-            </ul>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </div>
-    </nav>
-
-    <section class="hero" id="hero">
-        <div class="hero-content">
-            <div class="hero-text">
-                <h1 class="hero-title">
-                    Привет, я <span class="highlight">Каукен Ганибет</span>!
-                </h1>
-                <p class="hero-subtitle">
-                    Будущий инженер программного обеспечения
-                </p>
-                <p class="hero-description">
-                    Студент 2 курса направления "Программная инженерия" в МИТУ Алматы, обучаюсь по обмену в КГТУ им. И. Раззакова (Бишкек). Увлекаюсь созданием веб-приложений, изучаю AI и компьютерную графику. Ищу возможности для стажировок и интересных проектов.
-                </p>
-                <div class="hero-buttons">
-                    <a href="#skills" class="btn btn-primary">Мои навыки</a>
-                    <a href="#contact" class="btn btn-secondary">Связаться со мной</a>
+            <div class="auth-bar" id="authBar">
                 </div>
-            </div>
-            <div class="hero-visual">
-                <div class="code-box">
-                    <div class="code-header">
-                        <span class="code-dot red"></span>
-                        <span class="code-dot yellow"></span>
-                        <span class="code-dot green"></span>
-                    </div>
-                    <pre><code>const developer = {
-  name: 'Каукен Ганибет',
-  year: 2024,
-  status: 'ПИ-24-1р',
-  skills: ['Angular', 'Web Dev'],
-  passion: '💻 Tech & Code'
-}</code></pre>
-                </div>
-            </div>
         </div>
-        <div class="scroll-indicator">
-            <span>Scroll</span>
-            <div class="scroll-arrow">↓</div>
-        </div>
-    </section>
+    </header>
 
-    <section class="about" id="about">
-        <div class="container">
-            <h2 class="section-title">Мой путь в программировании</h2>
+    <main class="forum-layout container">
+        
+        <section class="feed-section">
             
-            <div class="about-grid">
-                <div class="about-card">
-                    <div class="card-icon">
-                        <i class="fas fa-graduation-cap"></i>
+            <div class="create-post-box">
+                <h3><i class="fas fa-pen-fancy"></i> Создать новую ветку обсуждения</h3>
+                <form id="newPostForm">
+                    <input type="text" id="postTitle" placeholder="Какое событие или тему обсуждаем?..." required>
+                    <textarea id="postContent" rows="3" placeholder="Расскажите подробнее, укажите дату, локацию или задайте вопрос студентам..." required></textarea>
+                    <div class="form-footer">
+                        <select id="postCategory">
+                            <option value="💡 Флудилка">💡 Флудилка</option>
+                            <option value="💻 Учеба & IT">💻 Учеба & IT</option>
+                            <option value="🎮 Игры & Спорт">🎮 Игры & Спорт</option>
+                        </select>
+                        <button type="submit" class="btn-post">Опубликовать топик</button>
                     </div>
-                    <h3>Образование</h3>
-                    <p>
-                        Студент 2 курса направления <strong>"Программная инженерия"</strong> в МИТУ Алматы. Прошел по программе обмена в <strong>КГТУ им. И. Раззакова</strong> (Бишкек), что расширило мой взгляд на современную ПО-разработку.
-                    </p>
-                </div>
-
-                <div class="about-card">
-                    <div class="card-icon">
-                        <i class="fas fa-code"></i>
-                    </div>
-                    <h3>Интересы</h3>
-                    <p>
-                        Страстно увлекаюсь созданием веб-приложений и сайтов. Изучаю <strong>искусственный интеллект</strong>, <strong>компьютерную графику</strong> и современные фреймворки. Интересуюсь стартапами и предпринимательством.
-                    </p>
-                </div>
-
-                <div class="about-card">
-                    <div class="card-icon">
-                        <i class="fas fa-rocket"></i>
-                    </div>
-                    <h3>Цель</h3>
-                    <p>
-                        Ищу стажировки, возможности для участия в хакатонах и фрилансовых проектах. Хочу развиваться как full-stack разработчик и создавать продукты, которые решают реальные проблемы.
-                    </p>
+                </form>
+                <div class="form-overlay-lock" id="formLock">
+                    <p><i class="fas fa-lock"></i> Чтобы создать обсуждение, пожалуйста, <a href="#" id="lockAuthLink">войдите в аккаунт</a></p>
                 </div>
             </div>
 
-            <div class="about-stats">
-                <div class="stat">
-                    <h4>2</h4>
-                    <p>Курс обучения</p>
-                </div>
-                <div class="stat">
-                    <h4>2</h4>
-                    <p>Страны обучения</p>
-                </div>
-                <div class="stat">
-                    <h4>5+</h4>
-                    <p>Технологий изучено</p>
-                </div>
-                <div class="stat">
-                    <h4>&infin;</h4>
-                    <p>Кофе выпито</p>
-                </div>
-            </div>
-        </div>
-    </section>
+            <div class="posts-feed" id="postsFeed"></div>
+        </section>
 
-    <section class="skills" id="skills">
-        <div class="container">
-            <h2 class="section-title">Технологический стек</h2>
+        <aside class="sidebar">
+            <div class="sidebar-box info-box">
+                <h3><i class="fas fa-chart-bar"></i> Статистика портала</h3>
+                <ul class="stats-list">
+                    <li><span>Всего живых веток:</span> <strong id="totalThreads">0</strong></li>
+                    <li><span>Студентов онлайн:</span> <strong style="color: #2ecc71;">342</strong></li>
+                    <li><span>Регион покрытия:</span> <strong>KG (Бишкек / Ош)</strong></li>
+                </ul>
+            </div>
             
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <h3 class="skill-category-title">
-                        <i class="fas fa-code"></i> Языки программирования
-                    </h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">JavaScript</span>
-                        <span class="skill-tag">Python</span>
-                        <span class="skill-tag">Java</span>
-                        <span class="skill-tag">C++</span>
-                        <span class="skill-tag">SQL</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3 class="skill-category-title">
-                        <i class="fas fa-globe"></i> Веб-разработка
-                    </h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Angular</span>
-                        <span class="skill-tag">React</span>
-                        <span class="skill-tag">HTML/CSS</span>
-                        <span class="skill-tag">Node.js</span>
-                        <span class="skill-tag">REST API</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3 class="skill-category-title">
-                        <i class="fas fa-database"></i> Базы данных
-                    </h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">PostgreSQL</span>
-                        <span class="skill-tag">MongoDB</span>
-                        <span class="skill-tag">Firebase</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3 class="skill-category-title">
-                        <i class="fas fa-tools"></i> Инструменты & Платформы
-                    </h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Git / GitHub</span>
-                        <span class="skill-tag">VS Code</span>
-                        <span class="skill-tag">Docker</span>
-                        <span class="skill-tag">Linux</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3 class="skill-category-title">
-                        <i class="fas fa-palette"></i> Дизайн & Мультимедиа
-                    </h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Figma</span>
-                        <span class="skill-tag">Blender</span>
-                        <span class="skill-tag">Adobe Suite</span>
-                        <span class="skill-tag">3D графика</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3 class="skill-category-title">
-                        <i class="fas fa-brain"></i> Специальные интересы
-                    </h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">AI / Machine Learning</span>
-                        <span class="skill-tag">Computer Vision</span>
-                        <span class="skill-tag">3D Animation</span>
-                    </div>
-                </div>
+            <div class="sidebar-box">
+                <h3><i class="fas fa-bullhorn"></i> Закрепленные правила</h3>
+                <ol class="rules-list">
+                    <li>Писать строго по делу ивентов.</li>
+                    <li>Уважать участников в комментах.</li>
+                    <li>Для публикации нужно войти в профиль.</li>
+                </ol>
             </div>
-        </div>
-    </section>
+        </aside>
 
-    <section class="contact" id="contact">
-        <div class="container">
-            <h2 class="section-title">Свяжемся?</h2>
-            <p class="contact-subtitle">
-                Я open-to-work и открыт к обсуждению новых проектов, стажировок и интересных идей
-            </p>
+    </main>
+
+    <div class="post-modal-overlay" id="authModal">
+        <div class="post-modal-box auth-box">
+            <button class="post-modal-close" id="closeAuthModal">&times;</button>
+            <div class="auth-tabs">
+                <button class="auth-tab-btn active" id="tabLoginBtn">Вход</button>
+                <button class="auth-tab-btn" id="tabRegisterBtn">Регистрация</button>
+            </div>
+
+            <form id="loginForm" class="auth-form active">
+                <div class="form-group">
+                    <label>Ваш никнейм</label>
+                    <input type="text" id="loginUsername" placeholder="Например, @ganibet_student" required>
+                </div>
+                <div class="form-group">
+                    <label>Пароль</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-auth-submit">Войти в профиль</button>
+            </form>
+
+            <form id="registerForm" class="auth-form">
+                <div class="form-group">
+                    <label>Придумайте никнейм</label>
+                    <input type="text" id="regUsername" placeholder="Например, @beka_312" required>
+                </div>
+                <div class="form-group">
+                    <label>Создайте пароль</label>
+                    <input type="password" id="regPassword" placeholder="Минимум 4 символа" required>
+                </div>
+                <button type="submit" class="btn-auth-submit">Создать аккаунт</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="post-modal-overlay" id="postModal">
+        <div class="post-modal-box">
+            <button class="post-modal-close" id="closePostModal">&times;</button>
             
-            <div class="contact-content">
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <i class="fas fa-envelope"></i>
-                        <div>
-                            <h4>Email</h4>
-                            <a href="mailto:talixdayn@gmail.com">talixdayn@gmail.com</a>
-                        </div>
-                    </div>
-                    
-                    <div class="contact-item">
-                        <i class="fas fa-phone"></i>
-                        <div>
-                            <h4>Телефон</h4>
-                            <a href="tel:87068626537">87068626537</a>
-                        </div>
-                    </div>
-                    
-                    <div class="contact-item">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <div>
-                            <h4>Местоположение</h4>
-                            <p>Алматы, Казахстан / Бишкек, Кыргызстан</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="contact-form-wrapper">
-                    <form class="contact-form" id="contactForm">
-                        <div class="form-group">
-                            <input type="text" placeholder="Ваше имя" required>
-                        </div>
-                        <div class="form-group">
-                            <input type="email" placeholder="Ваша почта" required>
-                        </div>
-                        <div class="form-group">
-                            <textarea placeholder="Ваше сообщение" rows="5" required></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary">Отправить</button>
-                    </form>
+            <div class="modal-post-header">
+                <span class="modal-badge" id="modalBadge">Категория</span>
+                <span id="modalAuthor">Автор</span>
+            </div>
+            
+            <h2 id="modalTitle">Заголовок темы</h2>
+            
+            <div class="modal-main-text">
+                <p id="modalFullText">Тут будет описание...</p>
+            </div>
+            
+            <div class="comments-section">
+                <h4><i class="far fa-comments"></i> Обсуждение темы (<span id="modalCommentsCount">0</span>)</h4>
+                
+                <div class="comments-list" id="modalCommentsList"></div>
+                
+                <form id="addCommentForm" class="add-comment-form">
+                    <textarea id="commentText" rows="2" placeholder="Напишите ваш ответ в ветку..." required></textarea>
+                    <button type="submit" class="btn-comment">Ответить</button>
+                </form>
+                
+                <div class="comment-lock-box" id="commentLock">
+                    <p><i class="fas fa-lock"></i> Чтобы оставлять ответы, <a href="#" id="commentAuthLink">войдите в аккаунт</a></p>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
 
     <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h4>Каукен Ганибет</h4>
-                    <p>Студент ПИ МИТУ Алматы | Веб-разработчик | Tech Enthusiast</p>
-                </div>
-                
-                <div class="footer-section">
-                    <h4>Быстрые ссылки</h4>
-                    <ul>
-                        <li><a href="#about">Обо мне</a></li>
-                        <li><a href="#skills">Навыки</a></li>
-                        <li><a href="#contact">Контакты</a></li>
-                    </ul>
-                </div>
-                
-                <div class="footer-section">
-                    <h4>Соцсети</h4>
-                    <div class="social-links">
-                        <a href="https://github.com/talixdayn-oss" target="_blank" rel="noopener noreferrer">
-                            <i class="fab fa-github"></i>
-                        </a>
-                        <a href="https://t.me/yourusername" target="_blank" rel="noopener noreferrer">
-                            <i class="fab fa-telegram"></i>
-                        </a>
-                        <a href="https://linkedin.com/in/yourprofile" target="_blank" rel="noopener noreferrer">
-                            <i class="fab fa-linkedin"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="footer-bottom">
-                <p>&copy; 2024 Каукен Ганибет. Сделано с <span class="heart">❤</span> и кофе.</p>
-            </div>
-        </div>
+        <p>&copy; 2026 FORUM BY GANIBET. Авторизация, сессии и базы данных подключены.</p>
     </footer>
 
     <script src="script.js"></script>
