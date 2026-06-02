@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Онлайн форум - Платформа для обсуждений и общения">
-    <title>FORUM BY GANIBET | Студенческий Онлайн Форум</title>
+    <meta name="description" content="Афиша мероприятий - Платформа для поиска событий">
+    <title>EVENT HUB BY GANIBET | Афиша мероприятий</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,134 +14,133 @@
 <body>
 
     <header class="header">
-        <div class="container header-container">
-            <div class="brand-side">
-                <div class="logo"><i class="fas fa-comments"></i> FORUM BY GANIBET</div>
-                <p class="subtitle">Главная площадка Бишкека и Оша: обсуждай, делись, регистрируйся</p>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-calendar-alt"></i> EVENT HUB BY GANIBET
             </div>
-            
-            <div class="auth-bar" id="authBar">
-                </div>
+            <p class="subtitle">Актуальные события твоего города</p>
         </div>
     </header>
 
-    <main class="forum-layout container">
+    <main class="main-content container">
         
-        <section class="feed-section">
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">Все</button>
+            <button class="filter-btn" data-filter="tech">IT & Технологии</button>
+            <button class="filter-btn" data-filter="culture">Культура & Арт</button>
+            <button class="filter-btn" data-filter="sports">Спорт</button>
+        </div>
+
+        <div class="events-grid" id="eventsGrid">
             
-            <div class="create-post-box">
-                <h3><i class="fas fa-pen-fancy"></i> Создать новую ветку обсуждения</h3>
-                <form id="newPostForm">
-                    <input type="text" id="postTitle" placeholder="Какое событие или тему обсуждаем?..." required>
-                    <textarea id="postContent" rows="3" placeholder="Расскажите подробнее, укажите дату, локацию или задайте вопрос студентам..." required></textarea>
-                    <div class="form-footer">
-                        <select id="postCategory">
-                            <option value="💡 Флудилка">💡 Флудилка</option>
-                            <option value="💻 Учеба & IT">💻 Учеба & IT</option>
-                            <option value="🎮 Игры & Спорт">🎮 Игры & Спорт</option>
-                        </select>
-                        <button type="submit" class="btn-post">Опубликовать топик</button>
-                    </div>
-                </form>
-                <div class="form-overlay-lock" id="formLock">
-                    <p><i class="fas fa-lock"></i> Чтобы создать обсуждение, пожалуйста, <a href="#" id="lockAuthLink">войдите в аккаунт</a></p>
+            <div class="event-card" data-category="tech">
+                <div class="card-image bg-tech">
+                    <span class="badge">IT</span>
+                </div>
+                <div class="card-body">
+                    <span class="event-date"><i class="far fa-calendar"></i> 25 июня, 2026</span>
+                    <h3 class="event-title">Студенческий Хакатон</h3>
+                    <p class="event-desc">Главное технологическое соревнование года для молодых разработчиков, продакт-менеджеров и дизайнеров.</p>
+                    <div class="event-location"><i class="fas fa-map-marker-alt"></i> Бишкек, КГТУ им. И. Раззакова</div>
+                    <button class="btn-register">Регистрация</button>
                 </div>
             </div>
 
-            <div class="posts-feed" id="postsFeed"></div>
-        </section>
-
-        <aside class="sidebar">
-            <div class="sidebar-box info-box">
-                <h3><i class="fas fa-chart-bar"></i> Статистика портала</h3>
-                <ul class="stats-list">
-                    <li><span>Всего живых веток:</span> <strong id="totalThreads">0</strong></li>
-                    <li><span>Студентов онлайн:</span> <strong style="color: #2ecc71;">342</strong></li>
-                    <li><span>Регион покрытия:</span> <strong>KG (Бишкек / Ош)</strong></li>
-                </ul>
+            <div class="event-card" data-category="culture">
+                <div class="card-image bg-culture">
+                    <span class="badge">Культура</span>
+                </div>
+                <div class="card-body">
+                    <span class="event-date"><i class="far fa-calendar"></i> 30 июня, 2026</span>
+                    <h3 class="event-title">Выставка Современного Искусства</h3>
+                    <p class="event-desc">Экспозиция молодых художников Центральной Азии. Живопись, инсталляции и уникальные арт-перформансы.</p>
+                    <div class="event-location"><i class="fas fa-map-marker-alt"></i> Бишкек, КРСУ</div>
+                    <button class="btn-register">Купить билет</button>
+                </div>
             </div>
-            
-            <div class="sidebar-box">
-                <h3><i class="fas fa-bullhorn"></i> Закрепленные правила</h3>
-                <ol class="rules-list">
-                    <li>Писать строго по делу ивентов.</li>
-                    <li>Уважать участников в комментах.</li>
-                    <li>Для публикации нужно войти в профиль.</li>
-                </ol>
-            </div>
-        </aside>
 
+            <div class="event-card" data-category="sports">
+                <div class="card-image bg-sports">
+                    <span class="badge">Спорт</span>
+                </div>
+                <div class="card-body">
+                    <span class="event-date"><i class="far fa-calendar"></i> 05 июля, 2026</span>
+                    <h3 class="event-title">Городской Велопробег 2026</h3>
+                    <p class="event-desc">Ежегодный массовый заезд по главным улицам столицы. Дистанция 15 км для всех любителей активного отдыха.</p>
+                    <div class="event-location"><i class="fas fa-map-marker-alt"></i> Бишкек, Южная магистраль</div>
+                    <button class="btn-register">Участвовать</button>
+                </div>
+            </div>
+
+            <div class="event-card" data-category="culture">
+                <div class="card-image bg-culture">
+                    <span class="badge">Культура</span>
+                </div>
+                <div class="card-body">
+                    <span class="event-date"><i class="far fa-calendar"></i> 20 мая - 09 июня, 2026</span>
+                    <h3 class="event-title">Персональная выставка Халиды Шимовой</h3>
+                    <p class="event-desc">Уникальная экспозиция известной художницы. Живописные работы, изящно сочетающие традиционные мотивы и современный стиль. Вход свободный.</p>
+                    <div class="event-location"><i class="fas fa-map-marker-alt"></i> Бишкек, Галерея М (ЦУМ-2)</div >
+                    <button class="btn-register">Посетить</button>
+                </div>
+            </div>
+
+            <div class="event-card" data-category="sports">
+                <div class="card-image bg-sports">
+                    <span class="badge">Спорт</span>
+                </div>
+                <div class="card-body">
+                    <span class="event-date"><i class="far fa-calendar"></i> 27 мая - 04 июня, 2026</span>
+                    <h3 class="event-title">Кубок Президента по хоккею</h3>
+                    <p class="event-desc">Захватывающие ледовые баталии. Сильнейшие хоккейные клубы региона сойдутся в борьбе за главный трофей турнира.</p>
+                    <div class="event-location"><i class="fas fa-map-marker-alt"></i> Бишкек, Городской каток</div>
+                    <button class="btn-register">Купить билет</button>
+                </div>
+            </div>
+
+            <div class="event-card" data-category="culture">
+                <div class="card-image bg-culture">
+                    <span class="badge">Культура</span>
+                </div>
+                <div class="card-body">
+                    <span class="event-date"><i class="far fa-calendar"></i> 31 мая - 14 июня, 2026</span>
+                    <h3 class="event-title">Санжар Нурдамир — выставка «Наши дни»</h3>
+                    <p class="event-desc">Концептуальная выставка, отражающая ритм, актуальные проблемы и эстетику жизни современной молодежи в Центральной Азии.</p>
+                    <div class="event-location"><i class="fas fa-map-marker-alt"></i> Бишкек, Художественная галерея "Артмемо"</div>
+                    <button class="btn-register">Зарегистрироваться</button>
+                </div>
+            </div>
+
+        </div>
     </main>
 
-    <div class="post-modal-overlay" id="authModal">
-        <div class="post-modal-box auth-box">
-            <button class="post-modal-close" id="closeAuthModal">&times;</button>
-            <div class="auth-tabs">
-                <button class="auth-tab-btn active" id="tabLoginBtn">Вход</button>
-                <button class="auth-tab-btn" id="tabRegisterBtn">Регистрация</button>
-            </div>
-
-            <form id="loginForm" class="auth-form active">
-                <div class="form-group">
-                    <label>Ваш никнейм</label>
-                    <input type="text" id="loginUsername" placeholder="Например, @ganibet_student" required>
-                </div>
-                <div class="form-group">
-                    <label>Пароль</label>
-                    <input type="password" id="loginPassword" placeholder="••••••••" required>
-                </div>
-                <button type="submit" class="btn-auth-submit">Войти в профиль</button>
-            </form>
-
-            <form id="registerForm" class="auth-form">
-                <div class="form-group">
-                    <label>Придумайте никнейм</label>
-                    <input type="text" id="regUsername" placeholder="Например, @beka_312" required>
-                </div>
-                <div class="form-group">
-                    <label>Создайте пароль</label>
-                    <input type="password" id="regPassword" placeholder="Минимум 4 символа" required>
-                </div>
-                <button type="submit" class="btn-auth-submit">Создать аккаунт</button>
-            </form>
-        </div>
-    </div>
-
-    <div class="post-modal-overlay" id="postModal">
-        <div class="post-modal-box">
-            <button class="post-modal-close" id="closePostModal">&times;</button>
-            
-            <div class="modal-post-header">
-                <span class="modal-badge" id="modalBadge">Категория</span>
-                <span id="modalAuthor">Автор</span>
-            </div>
-            
-            <h2 id="modalTitle">Заголовок темы</h2>
-            
-            <div class="modal-main-text">
-                <p id="modalFullText">Тут будет описание...</p>
-            </div>
-            
-            <div class="comments-section">
-                <h4><i class="far fa-comments"></i> Обсуждение темы (<span id="modalCommentsCount">0</span>)</h4>
-                
-                <div class="comments-list" id="modalCommentsList"></div>
-                
-                <form id="addCommentForm" class="add-comment-form">
-                    <textarea id="commentText" rows="2" placeholder="Напишите ваш ответ в ветку..." required></textarea>
-                    <button type="submit" class="btn-comment">Ответить</button>
-                </form>
-                
-                <div class="comment-lock-box" id="commentLock">
-                    <p><i class="fas fa-lock"></i> Чтобы оставлять ответы, <a href="#" id="commentAuthLink">войдите в аккаунт</a></p>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <footer class="footer">
-        <p>&copy; 2026 FORUM BY GANIBET. Авторизация, сессии и базы данных подключены.</p>
+        <p>&copy; 2026 EVENT HUB BY GANIBET. Разработано в учебных целях.</p>
     </footer>
+
+    <div class="modal-overlay" id="registerModal">
+        <div class="modal-box">
+            <button class="modal-close" id="closeModal">&times;</button>
+            <h3>Регистрация на мероприятие</h3>
+            <p id="modalEventTitle" style="color: #0072ff; font-weight: 600; margin-bottom: 20px;"></p>
+            
+            <form class="modal-form" id="modalForm">
+                <div class="form-group">
+                    <label>Ваше имя</label>
+                    <input type="text" id="userName" placeholder="Имя Фамилия" required>
+                </div>
+                <div class="form-group">
+                    <label>E-mail</label>
+                    <input type="email" id="userEmail" placeholder="example@mail.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Номер телефона</label>
+                    <input type="tel" id="userPhone" placeholder="+996 (555) 123-456" required>
+                </div>
+                <button type="submit" class="btn-submit">Подтвердить запись</button>
+            </form>
+        </div>
+    </div>
 
     <script src="script.js"></script>
 </body>
